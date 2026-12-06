@@ -727,12 +727,12 @@
     const box = $('niveaus'); box.innerHTML = '';
     Object.keys(LV.NIVEAUS).forEach((k) => {
       const n = LV.NIVEAUS[k];
-      const ids = LEVELS.slice(n.from, n.from + 6).map((l) => l.id);
+      const ids = LEVELS.slice(n.from, n.from + (n.count || 8)).map((l) => l.id);
       const solved = ids.filter((id) => progress.solved.indexOf(id) >= 0).length;
       const b = document.createElement('button');
       b.className = 'btn ' + (k === 'start' ? 'green' : k === 'gevorderd' ? 'blue' : 'purple');
       b.innerHTML = n.label + '<small>puzzels ' + (n.from + 1) + '–' + (n.from + ids.length) + ' · ' + solved + ' opgelost</small>';
-      b.addEventListener('click', () => { sfx.button(); startSeries(k, G.defaultCount || 6); });
+      b.addEventListener('click', () => { sfx.button(); startSeries(k, G.defaultCount || 8); });
       box.appendChild(b);
     });
     $('menu').hidden = false;
@@ -827,7 +827,7 @@
     if (SHOT) { screenshotScene(); return; }
     if (TEST) { buildMenu(); selfTest(); return; }
     const st = (sw && sw.context && sw.context.settings) || {};
-    const count = Number(st.count) || 6;
+    const count = Number(st.count) || 8;
     G.defaultCount = count;
     if (sw && sw.context && sw.context.assignment) startSeries(st.niveau || 'start', count);
     else buildMenu();

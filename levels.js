@@ -97,6 +97,10 @@
       hint: 'Het aankomststation heeft maar één witte kant. Daar moet de trein binnenrijden. Vertrek naar beneden en maak dan een bocht.',
       pieces: [O(5, 1, D, ['blue']), G(1, 5, [R], ['blue'])],
       solution: [[[5, 1], [5, 3], [4, 3], [4, 4], [2, 4], [2, 5], [1, 5]]] },
+    { id: 'boven-en-onder', name: 'Boven en onder', concept: 'spoor',
+      hint: 'Dit station heeft twee witte kanten: boven en onder. Laat de rode trein langs boven binnenrijden en de blauwe langs onder.',
+      pieces: [O(0, 0, D, ['red']), O(6, 6, U, ['blue']), G(3, 3, [U, D], ['red', 'blue']), K(2, 3), K(4, 3)],
+      solution: [[[0, 0], [0, 1], [3, 1], [3, 3]], [[6, 6], [6, 5], [3, 5], [3, 3]]] },
     { id: 'rond-de-rots', name: 'Rond de rots', concept: 'rotsen',
       hint: 'Ga één vakje voor de rots omhoog, rij erboven langs en kom er voorbij terug naar beneden.',
       pieces: [O(0, 3, R, ['yellow']), K(3, 3), G(6, 3, [L], ['yellow'])],
@@ -109,6 +113,10 @@
       hint: 'Zoek eerst met je ogen de weg door het doolhof van rotsen. Leg daarna pas het spoor.',
       pieces: [O(0, 5, R, ['green']), G(6, 1, [L], ['green']), K(2, 3), K(2, 4), K(2, 5), K(2, 6), K(4, 0), K(4, 1), K(4, 2), K(4, 3)],
       solution: [[[0, 5], [1, 5], [1, 2], [3, 2], [3, 4], [5, 4], [5, 1], [6, 1]]] },
+    { id: 'slalom', name: 'Slalom', concept: 'rotsen',
+      hint: 'Elke muur van rotsen heeft één opening, beurtelings onderaan en bovenaan. Zigzag van opening naar opening.',
+      pieces: [O(0, 0, R, ['red']), G(6, 6, [U], ['red']), K(2, 0), K(2, 1), K(2, 2), K(2, 3), K(2, 4), K(2, 5), K(4, 1), K(4, 2), K(4, 3), K(4, 4), K(4, 5), K(4, 6)],
+      solution: [[[0, 0], [1, 0], [1, 6], [3, 6], [3, 0], [6, 0], [6, 6]]] },
     { id: 'de-omweg', name: 'De omweg', concept: 'rotsen',
       hint: 'De muur van rotsen heeft een opening aan de rechterkant. Ga daarlangs en kom van onder in het station.',
       pieces: [O(3, 6, U, ['purple']), G(3, 0, [D], ['purple']), K(0, 3), K(1, 3), K(2, 3), K(3, 3), K(4, 3), K(5, 3), K(2, 1), K(4, 1)],
@@ -130,6 +138,10 @@
       hint: 'Er zijn twee gele treinen, maar het station wil er maar één. Laat ze in het midden tegelijk samenkomen.',
       pieces: [O(0, 3, R, ['yellow']), O(6, 3, L, ['yellow']), G(3, 6, [U], ['yellow'])],
       solution: [[[0, 3], [3, 3], [3, 6]], [[6, 3], [3, 3], [3, 4]]] },
+    { id: 'voorrang', name: 'Voorrang', concept: 'samenvoegen',
+      hint: 'Het station wil TWEE rode treinen. Komen ze tegelijk aan waar hun sporen samenkomen, dan smelten ze samen tot één. Maak één spoor twee vakjes langer.',
+      pieces: [O(0, 1, R, ['red']), O(0, 5, R, ['red']), G(6, 3, [L], ['red', 'red'])],
+      solution: [[[0, 1], [3, 1], [3, 3], [6, 3]], [[0, 5], [1, 5], [1, 6], [2, 6], [2, 5], [3, 5], [3, 3], [4, 3]]] },
     { id: 'op-tijd', name: 'Op tijd', concept: 'samenvoegen',
       hint: 'Tel de vakjes. Hoeveel vakjes rijdt de bovenste trein tot vlak voor het station? Laat de onderste trein een lus maken zodat hij er op hetzelfde moment is.',
       pieces: [O(0, 1, R, ['red']), O(5, 6, U, ['red']), G(6, 3, [L], ['red'])],
@@ -138,6 +150,10 @@
       hint: 'Rood + blauw = paars. Laat de twee treinen tegelijk in hetzelfde vakje komen.',
       pieces: [O(0, 3, R, ['red']), O(6, 3, L, ['blue']), G(3, 6, [U], ['purple'])],
       solution: [[[0, 3], [3, 3], [3, 6]], [[6, 3], [3, 3], [3, 4]]] },
+    { id: 'twee-mengsels', name: 'Twee mengsels', concept: 'mengen',
+      hint: 'Geel + blauw = groen en geel + rood = oranje. Tel de vakjes van elke gele trein tot op de plek waar hij de andere kleur ontmoet: beide treinen moeten er op hetzelfde moment zijn.',
+      pieces: [O(2, 0, D, ['yellow']), O(4, 0, D, ['yellow']), O(0, 4, R, ['blue']), O(6, 4, L, ['red']), G(2, 6, [U], ['green']), G(4, 6, [U], ['orange']), K(3, 3)],
+      solution: [[[2, 0], [2, 6]], [[0, 4], [1, 4], [1, 3], [2, 3], [2, 4]], [[4, 0], [4, 6]], [[6, 4], [5, 4], [5, 3], [4, 3], [4, 4]]] },
 
     { id: 'groen-met-omweg', name: 'Groen met een omweg', concept: 'mengen',
       hint: 'Geel + blauw = groen. De blauwe trein is te vroeg: geef hem een omweg zodat hij even lang onderweg is als de gele.',
@@ -155,6 +171,10 @@
       hint: 'Rij gewoon door het verfstation. Het kleurt de trein rood.',
       pieces: [O(0, 3, R, ['green']), P(3, 3, [L, R], 'red'), G(6, 3, [L], ['red'])],
       solution: [[[0, 3], [6, 3]]] },
+    { id: 'kleurwissel', name: 'Kleurwissel', concept: 'verf',
+      hint: 'Twee rode treinen, maar één station wil blauw. Stuur met een wissel de eerste trein naar boven en de tweede onderlangs door het verfstation.',
+      pieces: [O(0, 3, R, ['red', 'red']), G(6, 1, [L], ['red']), G(6, 5, [L], ['blue']), P(4, 5, [L, R], 'blue')],
+      solution: [[[0, 3], [2, 3], [2, 5], [6, 5]], [[1, 3], [2, 3], [2, 1], [6, 1]]] },
     { id: 'oranje-maken', name: 'Oranje maken', concept: 'verf',
       hint: 'Laat één rode trein geel verven en voeg hem daarna tegelijk samen met de andere rode trein: rood + geel = oranje.',
       pieces: [O(0, 1, R, ['red']), O(0, 5, R, ['red']), P(2, 5, [L, R], 'yellow'), G(6, 3, [L], ['orange'])],
@@ -162,13 +182,17 @@
     { id: 'uit-elkaar', name: 'Uit elkaar', concept: 'splitser',
       hint: 'Paars geeft blauw naar links en rood naar rechts, gezien vanuit de trein. Rijdt de trein naar beneden, dan is zijn links jouw rechts!',
       pieces: [O(3, 0, D, ['purple']), S(3, 3, U), G(0, 3, [R], ['red']), G(6, 3, [L], ['blue'])],
-      solution: [[[3, 0], [3, 3]], [[3, 3], [6, 3]], [[3, 3], [0, 3]]] }
+      solution: [[[3, 0], [3, 3]], [[3, 3], [6, 3]], [[3, 3], [0, 3]]] },
+    { id: 'splits-en-meng', name: 'Splits en meng', concept: 'splitser',
+      hint: 'De paarse trein rijdt naar beneden: blauw gaat naar zijn links (jouw rechts), rood naar zijn rechts (jouw links). Laat de rode helft tegelijk met de gele trein in hetzelfde vakje komen: rood + geel = oranje.',
+      pieces: [O(3, 0, D, ['purple']), S(3, 2, U), O(0, 1, R, ['yellow']), G(6, 2, [L], ['blue']), G(2, 6, [U], ['orange'])],
+      solution: [[[3, 0], [3, 2]], [[3, 2], [6, 2]], [[3, 2], [2, 2], [2, 6]], [[0, 1], [2, 1], [2, 3]]] }
   ];
 
   var NIVEAUS = {
-    start: { label: 'Start', from: 0 },
-    gevorderd: { label: 'Gevorderd', from: 6 },
-    expert: { label: 'Expert', from: 12 }
+    start: { label: 'Start', from: 0, count: 8 },
+    gevorderd: { label: 'Gevorderd', from: 8, count: 8 },
+    expert: { label: 'Expert', from: 16, count: 8 }
   };
 
   var api = { LEVELS: LEVELS, CONCEPTS: CONCEPTS, NIVEAUS: NIVEAUS };

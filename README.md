@@ -4,7 +4,7 @@ Een logicapuzzel voor wiskunde (5e leerjaar tot de eerste graad secundair) voor 
 Leg sporen op een bord van 7 op 7 vakjes zodat elke gekleurde trein op het juiste moment in het juiste station aankomt:
 wissels plannen, vakjes tellen zodat treinen tegelijk samenkomen, kleuren mengen, verfstations en splitsers gebruiken.
 
-18 puzzels in drie niveaus (start, gevorderd, expert). Elke nieuwe regel begint met een korte uitleg en een voorbeeld.
+24 eigen puzzels in drie niveaus van 8 (start, gevorderd, expert). Elke nieuwe regel begint met een korte uitleg en een voorbeeld.
 Lukt een puzzel niet, dan komt er na een mislukte rit een tip en na twee een oplossing; die puzzel komt later in de reeks terug.
 
 ## Spelen

@@ -41,6 +41,6 @@
       { "value": "gevorderd", "label": "Gevorderd: wissels, samenvoegen en mengen" },
       { "value": "expert", "label": "Expert: kruisingen, verfstations en splitsers" }
     ], "default": "start" },
-    "count": { "type": "integer", "label": "Aantal puzzels", "min": 3, "max": 18, "default": 6 }
+    "count": { "type": "integer", "label": "Aantal puzzels", "min": 3, "max": 24, "default": 8 }
   }
 }
