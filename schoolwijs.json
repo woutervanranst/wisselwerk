@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "wisselwerk",
+  "title": "Wisselwerk",
+  "summary": "Logisch denken: plan sporen en wissels zodat elke trein op het juiste moment in het juiste station aankomt.",
+  "description": "Een logicapuzzel voor wiskunde. Leerlingen leggen spoor op een bord van 7 op 7 vakjes, plannen wissels, tellen vakjes om treinen tegelijk te laten samenkomen en mengen kleuren. Elke nieuwe regel begint met een voorbeeld.",
+  "cover": "cover.svg",
+  "languages": ["nl"],
+  "grades": ["5", "6", "s1", "s2", "s3"],
+  "subjects": ["wiskunde"],
+  "duration": "10-20 min",
+  "modes": ["learner", "classroom"],
+  "uses": ["storage"],
+  "skills": {
+    "spoor": { "label": "Sporen leggen en bochten maken", "goals": [] },
+    "rotsen": { "label": "Een weg zoeken rond hindernissen", "goals": [] },
+    "wissels": { "label": "Wissels plannen (volgorde van treinen)", "goals": [] },
+    "samenvoegen": { "label": "Treinen tegelijk laten samenkomen (vakjes tellen)", "goals": [] },
+    "mengen": { "label": "Kleuren mengen", "goals": [] },
+    "kruisen": { "label": "Kruisingen en tijdstippen", "goals": [] },
+    "verf": { "label": "Verfstations gebruiken", "goals": [] },
+    "splitser": { "label": "Splitsers gebruiken", "goals": [] }
+  },
+  "errorTypes": {
+    "botsing": "Trein botste of reed van het spoor",
+    "verkeerde-kant": "Trein reed langs de verkeerde kant een station in",
+    "verkeerde-kleur": "Trein met de verkeerde kleur kwam aan",
+    "te-veel": "Er kwamen te veel treinen in een station",
+    "te-weinig": "Er kwamen te weinig treinen aan"
+  },
+  "milestones": {
+    "eerste-rit": "Eerste puzzel zelf opgelost",
+    "wissel-wijs": "Een wisselpuzzel zelf opgelost",
+    "kleurenmenger": "Een puzzel met samenvoegen of kleuren mengen zelf opgelost",
+    "verf-en-splits": "Een puzzel met een verfstation of splitser zelf opgelost",
+    "zonder-hulp": "Een hele reeks opgelost zonder de oplossing te bekijken"
+  },
+  "settings": {
+    "niveau": { "type": "choice", "label": "Vanaf welk niveau?", "options": [
+      { "value": "start", "label": "Start: sporen, bochten en rotsen" },
+      { "value": "gevorderd", "label": "Gevorderd: wissels, samenvoegen en mengen" },
+      { "value": "expert", "label": "Expert: kruisingen, verfstations en splitsers" }
+    ], "default": "start" },
+    "count": { "type": "integer", "label": "Aantal puzzels", "min": 3, "max": 18, "default": 6 }
+  }
+}

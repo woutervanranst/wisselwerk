@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe1ef"/>
+      <stop offset="1" stop-color="#e3f1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- wolkjes -->
+  <g fill="#ffffff">
+    <circle cx="150" cy="110" r="38"/><circle cx="195" cy="95" r="48"/><circle cx="245" cy="115" r="34"/><rect x="130" y="110" width="135" height="38" rx="19"/>
+    <circle cx="740" cy="90" r="34"/><circle cx="785" cy="75" r="44"/><circle cx="830" cy="95" r="30"/><rect x="720" y="90" width="125" height="34" rx="17"/>
+  </g>
+  <g fill="#5a3d4a"><circle cx="182" cy="118" r="5"/><circle cx="214" cy="118" r="5"/><circle cx="772" cy="95" r="5"/><circle cx="802" cy="95" r="5"/></g>
+  <g fill="none" stroke="#5a3d4a" stroke-width="4" stroke-linecap="round"><path d="M192 128 q6 6 12 0"/><path d="M781 105 q6 6 12 0"/></g>
+  <!-- sterretjes en hartjes -->
+  <g fill="#ffd34d">
+    <path d="M90 250 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+    <path d="M880 230 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z"/>
+    <path d="M620 70 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z"/>
+  </g>
+  <path d="M330 120 c-14 -22 -44 -6 -30 16 l30 30 30 -30 c14 -22 -16 -38 -30 -16z" fill="#ff8fab"/>
+  <path d="M860 360 c-10 -16 -32 -4 -22 12 l22 22 22 -22 c10 -16 -12 -28 -22 -12z" fill="#ffa94d"/>
+  <!-- grond en spoor -->
+  <rect y="440" width="960" height="100" fill="#c8f0dc"/>
+  <g fill="#c99a76">
+    <rect x="20" y="440" width="34" height="18" rx="5"/><rect x="100" y="440" width="34" height="18" rx="5"/><rect x="180" y="440" width="34" height="18" rx="5"/>
+    <rect x="260" y="440" width="34" height="18" rx="5"/><rect x="340" y="440" width="34" height="18" rx="5"/><rect x="420" y="440" width="34" height="18" rx="5"/>
+    <rect x="500" y="440" width="34" height="18" rx="5"/><rect x="580" y="440" width="34" height="18" rx="5"/><rect x="660" y="440" width="34" height="18" rx="5"/>
+    <rect x="740" y="440" width="34" height="18" rx="5"/><rect x="820" y="440" width="34" height="18" rx="5"/><rect x="900" y="440" width="34" height="18" rx="5"/>
+  </g>
+  <rect y="436" width="960" height="8" rx="4" fill="#9aa7c7"/>
+  <!-- wagonnetjes: rood, geel, blauw -->
+  <g>
+    <rect x="70" y="330" width="100" height="90" rx="26" fill="#ff6b6b"/>
+    <rect x="190" y="330" width="100" height="90" rx="26" fill="#ffd43b"/>
+    <rect x="310" y="330" width="100" height="90" rx="26" fill="#4dabf7"/>
+    <g fill="#4a2f3a"><circle cx="105" cy="370" r="6"/><circle cx="135" cy="370" r="6"/><circle cx="225" cy="370" r="6"/><circle cx="255" cy="370" r="6"/><circle cx="345" cy="370" r="6"/><circle cx="375" cy="370" r="6"/></g>
+    <g fill="none" stroke="#4a2f3a" stroke-width="4" stroke-linecap="round"><path d="M113 384 q7 7 14 0"/><path d="M233 384 q7 7 14 0"/><path d="M353 384 q7 7 14 0"/></g>
+    <g fill="#ffffff" opacity="0.55"><ellipse cx="92" cy="386" rx="9" ry="5"/><ellipse cx="148" cy="386" rx="9" ry="5"/><ellipse cx="212" cy="386" rx="9" ry="5"/><ellipse cx="268" cy="386" rx="9" ry="5"/><ellipse cx="332" cy="386" rx="9" ry="5"/><ellipse cx="388" cy="386" rx="9" ry="5"/></g>
+    <g fill="#6b5b95"><circle cx="95" cy="425" r="15"/><circle cx="145" cy="425" r="15"/><circle cx="215" cy="425" r="15"/><circle cx="265" cy="425" r="15"/><circle cx="335" cy="425" r="15"/><circle cx="385" cy="425" r="15"/></g>
+    <rect x="166" y="370" width="28" height="10" rx="5" fill="#9aa7c7"/><rect x="286" y="370" width="28" height="10" rx="5" fill="#9aa7c7"/><rect x="406" y="370" width="34" height="10" rx="5" fill="#9aa7c7"/>
+  </g>
+  <!-- locomotiefje -->
+  <g>
+    <circle cx="525" cy="150" r="26" fill="#ffffff"/><circle cx="555" cy="118" r="34" fill="#ffffff"/><circle cx="598" cy="96" r="24" fill="#ffffff"/>
+    <rect x="500" y="180" width="56" height="80" rx="18" fill="#8ad4ff"/>
+    <rect x="640" y="170" width="190" height="80" rx="28" fill="#ff7096"/>
+    <rect x="440" y="230" width="400" height="190" rx="70" fill="#ff9eb8"/>
+    <rect x="660" y="250" width="140" height="70" rx="22" fill="#fff4fa"/>
+    <g fill="#3d2533"><ellipse cx="535" cy="320" rx="22" ry="27"/><ellipse cx="625" cy="320" rx="22" ry="27"/></g>
+    <g fill="#ffffff"><circle cx="543" cy="309" r="8"/><circle cx="633" cy="309" r="8"/><circle cx="530" cy="330" r="4"/><circle cx="620" cy="330" r="4"/></g>
+    <g fill="#ff5c8a" opacity="0.55"><ellipse cx="500" cy="358" rx="22" ry="12"/><ellipse cx="662" cy="358" rx="22" ry="12"/></g>
+    <path d="M565 350 q15 18 30 0" fill="none" stroke="#3d2533" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#7c6cf0"><circle cx="510" cy="425" r="34"/><circle cx="640" cy="425" r="34"/><circle cx="770" cy="425" r="34"/></g>
+    <g fill="#d6d0ff"><circle cx="510" cy="425" r="13"/><circle cx="640" cy="425" r="13"/><circle cx="770" cy="425" r="13"/></g>
+    <path d="M440 330 l-26 0 0 30 26 0z" fill="#ffd43b"/>
+  </g>
+</svg>

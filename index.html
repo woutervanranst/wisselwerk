@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wisselwerk – logisch spoor leggen</title>
+  <script src="/_sdk/v1.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app">
+    <div id="boardWrap">
+      <canvas id="board" tabindex="0" role="img" aria-label="Speelbord van 7 op 7 vakjes. Leg spoor door te slepen, of met Shift en de pijltjestoetsen."></canvas>
+      <div id="demoBar" class="demoBar" hidden>Voorbeeld <button id="btnDemoSkip" class="btn grey">Nu jij!</button></div>
+    </div>
+    <section id="panel" aria-label="Bediening">
+      <div class="top">
+        <h1 id="levelName">Wisselwerk</h1>
+        <span id="levelNo" class="pill"></span>
+      </div>
+      <div id="status" class="status good" role="status" aria-live="polite"><span class="lbl">Status:</span><strong id="statusWord">Goed</strong></div>
+      <p id="message"></p>
+      <button id="btnStart" class="btn green big">Start de treinen!</button>
+      <button id="btnNext" class="btn green big" hidden>Volgende puzzel</button>
+      <div class="tools">
+        <button id="btnErase" class="btn yellow" aria-pressed="false">Gom</button>
+        <button id="btnUndo" class="btn purple">Terug</button>
+        <button id="btnClear" class="btn red">Alles weg</button>
+      </div>
+      <div class="help">
+        <button id="btnHint" class="btn grey" disabled>Tip</button>
+        <button id="btnSolution" class="btn grey" disabled>Toon oplossing</button>
+      </div>
+      <label class="speed">Snelheid <input id="speed" type="range" min="1" max="5" value="2" aria-label="Snelheid van de treinen"></label>
+      <p class="keys">Toetsen: pijltjes = vakje kiezen, Shift + pijltjes = spoor leggen, spatie = wissel omzetten, Delete = vakje wissen, Ctrl+Z = terug, Enter = treinen starten.</p>
+    </section>
+  </main>
+
+  <div id="menu" class="screen" hidden>
+    <div class="card">
+      <svg class="menuArt" viewBox="0 0 960 360" aria-hidden="true" id="menuArt"></svg>
+      <p class="tagline">Wiskunde · logisch denken</p>
+      <h2>Wisselwerk</h2>
+      <p>Leg sporen zodat elke trein in het juiste station aankomt. Plan je wissels, tel je vakjes en meng kleuren: welke weg, welke kleur, en wanneer?</p>
+      <div class="niveaus" id="niveaus"></div>
+    </div>
+  </div>
+
+  <div id="intro" class="screen" hidden>
+    <div class="card">
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+      <div class="row">
+        <button id="btnDemo" class="btn blue big">Bekijk een voorbeeld</button>
+        <button id="btnIntroGo" class="btn green big">Ik probeer het zelf</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="end" class="screen" hidden>
+    <div class="card">
+      <p class="solved">Klaar!</p>
+      <p id="endText"></p>
+    </div>
+  </div>
+
+  <pre id="selftest-result" hidden></pre>
+
+  <script src="./engine.js"></script>
+  <script src="./levels.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
