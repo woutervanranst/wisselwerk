@@ -7,6 +7,7 @@
   const params = new URLSearchParams(location.search);
   const TEST = params.has('selftest');
   const SHOT = params.has('shot');
+  const ALL = TEST && params.has('all');   // zelftest: elke puzzel spelen
   const TIMER = TEST || SHOT || params.has('timer');   // zonder venster: tekenen met een timer
 
   const HEX = { red: '#e8352c', yellow: '#f4d22b', blue: '#2f7fe0', orange: '#f48a1e', green: '#45c13a', purple: '#9a48d8', brown: '#8b5a2b' };
@@ -87,7 +88,7 @@
   // ---------- Reeks ----------
   function levelIndex(id) { return LEVELS.findIndex((l) => l.id === id); }
   function startSeries(niveau, count) {
-    const from = (LV.NIVEAUS[niveau] || LV.NIVEAUS.start).from;
+    const from = (LV.NIVEAUS[niveau] || LV.NIVEAUS[Object.keys(LV.NIVEAUS)[0]]).from;
     const order = [];
     (progress.missed || []).forEach((id) => { const i = levelIndex(id); if (i >= 0 && order.indexOf(i) < 0) order.push(i); });
     for (let k = 0; k < LEVELS.length; k++) { const i = (from + k) % LEVELS.length; if (order.indexOf(i) < 0) order.push(i); }
@@ -691,7 +692,7 @@
     if (!G.frozen) {
       autoUpdate(dt);
       if (G.running && G.sim) {
-        const tick = TEST ? 70 : G.tickMs;
+        const tick = TEST ? (ALL ? 12 : 70) : G.tickMs;
         if (!G.finished) {
           G.p += dt / tick;
           if (G.p >= 1) {
@@ -718,6 +719,7 @@
       if (SHOT && params.has('dbg') && G.sim) $('selftest-result').textContent = JSON.stringify({ tick: G.sim.tick, p: G.p, running: G.running, frozen: G.frozen, n: (G.sim.allMovers || []).length, pos: (G.sim.allMovers || []).map((m) => trainPos(m, Math.min(1, G.p))), size: G.size, cs: G.cs });
     }
     render(dt);
+    if (G.stopLoop) return;   // zelftest klaar: de browser mag stoppen
     if (TIMER) setTimeout(() => frame(performance.now()), 16); else requestAnimationFrame(frame);
   }
 
@@ -727,10 +729,10 @@
     const box = $('niveaus'); box.innerHTML = '';
     Object.keys(LV.NIVEAUS).forEach((k) => {
       const n = LV.NIVEAUS[k];
-      const ids = LEVELS.slice(n.from, n.from + (n.count || 8)).map((l) => l.id);
+      const ids = LEVELS.slice(n.from, n.from + n.count).map((l) => l.id);
       const solved = ids.filter((id) => progress.solved.indexOf(id) >= 0).length;
       const b = document.createElement('button');
-      b.className = 'btn ' + (k === 'start' ? 'green' : k === 'gevorderd' ? 'blue' : 'purple');
+      b.className = 'btn ' + ['green', 'blue', 'purple'][Object.keys(LV.NIVEAUS).indexOf(k) % 3];
       b.innerHTML = n.label + '<small>puzzels ' + (n.from + 1) + '–' + (n.from + ids.length) + ' · ' + solved + ' opgelost</small>';
       b.addEventListener('click', () => { sfx.button(); startSeries(k, G.defaultCount || 8); });
       box.appendChild(b);
@@ -806,15 +808,58 @@
     out.textContent = JSON.stringify({ version: 1, steps: steps });
     document.title = 'SELFTEST-DONE';
   }
+  // Elke puzzel spelen zoals een leerling: de oplossing met de "vinger" slepen (pointer-events op het bord),
+  // wissels omzetten met een dubbeltik, op Start drukken en wachten tot de rit klaar is.
+  async function playAll() {
+    const steps = [];
+    for (let idx = 0; idx < LEVELS.length; idx++) {
+      const L = LEVELS[idx];
+      try {
+        G.series = null;
+        G.seen[L.concept] = true;
+        loadPuzzle(idx, false);
+        $('intro').hidden = true;
+        lastTap = { t: 0, x: -9, y: -9 };
+        for (const st of L.solution) {
+          if (st.toggle) {
+            for (let k = 0; k < 2; k++) { firePointer('pointerdown', st.toggle); firePointer('pointerup', st.toggle); await wait(40); }
+            await wait(450);
+            continue;
+          }
+          const cells = E.expandPath(st);
+          firePointer('pointerdown', cells[0]);
+          for (let i = 1; i < cells.length; i++) { firePointer('pointermove', cells[i]); await wait(3); }
+          firePointer('pointerup', cells[cells.length - 1]);
+          await wait(20);
+        }
+        const ref = new E.Board(L); ref.applySolution(L.solution);
+        const same = JSON.stringify(ref.snapshot()) === JSON.stringify(G.board.snapshot());
+        const tiles = G.board.tracks.filter((t) => t.list.length).length;
+        $('btnStart').click();
+        for (let i = 0; i < 4000 && !G.finished; i++) await wait(20);
+        const status = G.sim ? G.sim.status : 'none';
+        const shown = $('statusWord').textContent, next = !$('btnNext').hidden;
+        steps.push({ step: L.id, passed: same && status === 'won' && next,
+          detail: (idx + 1) + ' "' + L.name + '": ' + tiles + ' vakjes gesleept' + (same ? '' : ' (ANDERS dan de oplossing!)') + ', ' +
+            (G.sim ? G.sim.tick : 0) + ' tikken, ' + (G.sim ? G.sim.delivered : 0) + ' treinen afgeleverd, eindigde als ' + status + ', scherm: "' + shown + '"' + (next ? ', knop Volgende' : '') });
+      } catch (e) {
+        steps.push({ step: L.id, passed: false, detail: String(e && e.stack || e) });
+      }
+    }
+    $('selftest-result').textContent = JSON.stringify({ version: 1, steps: steps });
+    document.title = 'SELFTEST-DONE';
+    G.stopLoop = true;
+  }
   function screenshotScene() {
-    const idx = levelIndex('niet-tegelijk');
+    let idx = levelIndex(params.get('level') || '');
+    if (idx < 0) idx = Math.max(0, LEVELS.findIndex((l) => l.concept === 'kruisen'));
     G.series = { order: [idx], pos: 1, count: 6, done: 2, right: 2, again: [], noHelp: true };
     G.seen[LEVELS[idx].concept] = true;
     loadPuzzle(idx, false);
     G.board.applySolution(LEVELS[idx].solution);
     $('speed').value = 3; G.tickMs = TICK_MS[2];
     startRun();
-    G.shotAt = 4;
+    G.shotAt = Number(params.get('at')) || 4;
   }
 
   // ---------- Start ----------
@@ -825,11 +870,12 @@
     layout();
     if (TIMER) frame(performance.now()); else requestAnimationFrame(frame);
     if (SHOT) { screenshotScene(); return; }
+    if (ALL) { playAll(); return; }
     if (TEST) { buildMenu(); selfTest(); return; }
     const st = (sw && sw.context && sw.context.settings) || {};
     const count = Number(st.count) || 8;
     G.defaultCount = count;
-    if (sw && sw.context && sw.context.assignment) startSeries(st.niveau || 'start', count);
+    if (sw && sw.context && sw.context.assignment) startSeries(st.niveau || Object.keys(LV.NIVEAUS)[0], count);
     else buildMenu();
     try { sw && sw.ready(); } catch (e) { /* */ }
   }

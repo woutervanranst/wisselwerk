@@ -3,23 +3,62 @@
   "id": "wisselwerk",
   "title": "Wisselwerk",
   "summary": "Logisch denken: plan sporen en wissels zodat elke trein op het juiste moment in het juiste station aankomt.",
-  "description": "Een logicapuzzel voor wiskunde. Leerlingen leggen spoor op een bord van 7 op 7 vakjes, plannen wissels, tellen vakjes om treinen tegelijk te laten samenkomen en mengen kleuren. Elke nieuwe regel begint met een voorbeeld.",
+  "description": "Een logicapuzzel voor wiskunde. Leerlingen leggen spoor op een bord van 7 op 7 vakjes, plannen wissels, tellen vakjes om treinen tegelijk te laten samenkomen en mengen kleuren. 99 puzzels in 14 reeksen, van heel makkelijk tot echte meesterproeven. Elke nieuwe regel begint met een voorbeeld.",
   "cover": "cover.svg",
-  "languages": ["nl"],
-  "grades": ["5", "6", "s1", "s2", "s3"],
-  "subjects": ["wiskunde"],
+  "languages": [
+    "nl"
+  ],
+  "grades": [
+    "5",
+    "6",
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "subjects": [
+    "wiskunde"
+  ],
   "duration": "10-20 min",
-  "modes": ["learner", "classroom"],
-  "uses": ["storage"],
+  "modes": [
+    "learner",
+    "classroom"
+  ],
+  "uses": [
+    "storage"
+  ],
   "skills": {
-    "spoor": { "label": "Sporen leggen en bochten maken", "goals": [] },
-    "rotsen": { "label": "Een weg zoeken rond hindernissen", "goals": [] },
-    "wissels": { "label": "Wissels plannen (volgorde van treinen)", "goals": [] },
-    "samenvoegen": { "label": "Treinen tegelijk laten samenkomen (vakjes tellen)", "goals": [] },
-    "mengen": { "label": "Kleuren mengen", "goals": [] },
-    "kruisen": { "label": "Kruisingen en tijdstippen", "goals": [] },
-    "verf": { "label": "Verfstations gebruiken", "goals": [] },
-    "splitser": { "label": "Splitsers gebruiken", "goals": [] }
+    "spoor": {
+      "label": "Sporen leggen en bochten maken",
+      "goals": []
+    },
+    "rotsen": {
+      "label": "Een weg zoeken rond hindernissen",
+      "goals": []
+    },
+    "wissels": {
+      "label": "Wissels plannen (volgorde van treinen)",
+      "goals": []
+    },
+    "samenvoegen": {
+      "label": "Treinen tegelijk laten samenkomen (vakjes tellen)",
+      "goals": []
+    },
+    "mengen": {
+      "label": "Kleuren mengen",
+      "goals": []
+    },
+    "kruisen": {
+      "label": "Kruisingen en tijdstippen",
+      "goals": []
+    },
+    "verf": {
+      "label": "Verfstations gebruiken",
+      "goals": []
+    },
+    "splitser": {
+      "label": "Splitsers gebruiken",
+      "goals": []
+    }
   },
   "errorTypes": {
     "botsing": "Trein botste of reed van het spoor",
@@ -36,11 +75,75 @@
     "zonder-hulp": "Een hele reeks opgelost zonder de oplossing te bekijken"
   },
   "settings": {
-    "niveau": { "type": "choice", "label": "Vanaf welk niveau?", "options": [
-      { "value": "start", "label": "Start: sporen, bochten en rotsen" },
-      { "value": "gevorderd", "label": "Gevorderd: wissels, samenvoegen en mengen" },
-      { "value": "expert", "label": "Expert: kruisingen, verfstations en splitsers" }
-    ], "default": "start" },
-    "count": { "type": "integer", "label": "Aantal puzzels", "min": 3, "max": 24, "default": 8 }
+    "niveau": {
+      "type": "choice",
+      "label": "Vanaf welke reeks?",
+      "options": [
+        {
+          "value": "reeks1",
+          "label": "Reeks 1: Eerste sporen (puzzels 1–6)"
+        },
+        {
+          "value": "reeks2",
+          "label": "Reeks 2: Rotsen in de weg (puzzels 7–11)"
+        },
+        {
+          "value": "reeks3",
+          "label": "Reeks 3: Drukte op het spoor (puzzels 12–18)"
+        },
+        {
+          "value": "reeks4",
+          "label": "Reeks 4: Wissels (puzzels 19–25)"
+        },
+        {
+          "value": "reeks5",
+          "label": "Reeks 5: Treinen samenvoegen (puzzels 26–34)"
+        },
+        {
+          "value": "reeks6",
+          "label": "Reeks 6: Kleuren mengen (puzzels 35–40)"
+        },
+        {
+          "value": "reeks7",
+          "label": "Reeks 7: Kleur op kleur (puzzels 41–48)"
+        },
+        {
+          "value": "reeks8",
+          "label": "Reeks 8: Tel je vakjes (puzzels 49–55)"
+        },
+        {
+          "value": "reeks9",
+          "label": "Reeks 9: Slim schakelen (puzzels 56–61)"
+        },
+        {
+          "value": "reeks10",
+          "label": "Reeks 10: Verfstations (puzzels 62–66)"
+        },
+        {
+          "value": "reeks11",
+          "label": "Reeks 11: Verf en wissels (puzzels 67–73)"
+        },
+        {
+          "value": "reeks12",
+          "label": "Reeks 12: Splitsers (puzzels 74–82)"
+        },
+        {
+          "value": "reeks13",
+          "label": "Reeks 13: Alles door elkaar (puzzels 83–90)"
+        },
+        {
+          "value": "reeks14",
+          "label": "Reeks 14: Meesterproef (puzzels 91–99)"
+        }
+      ],
+      "default": "reeks1"
+    },
+    "count": {
+      "type": "integer",
+      "label": "Aantal puzzels",
+      "min": 3,
+      "max": 24,
+      "default": 8
+    }
   }
 }

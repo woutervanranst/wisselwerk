@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Puzzels narekenen
-        run: node tests/levels.test.js
+      - name: Puzzels en manifest nakijken
+        run: python3 build.py
       - uses: actions/upload-artifact@v7
         with:
           name: wisselwerk
